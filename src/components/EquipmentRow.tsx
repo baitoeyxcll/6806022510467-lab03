@@ -9,7 +9,38 @@
 // CP2
 //   - รับ onBorrow, onReturn, onRemove ชนิด (id: number) => void
 //   - ปุ่มเรียกฟังก์ชันที่รับมา เช่น onClick={() => onBorrow(item.id)}
+import type { Equipment } from "../types";
+import "./EquipmentRow.css";
 
-export function EquipmentRow() {
-  return <li>ยังไม่ได้เขียน (CP1)</li>;
+interface RowProps {
+  item: Equipment;
+  onBorrow: (id: number) => void;
+  onReturn: (id: number) => void;
+  onRemove: (id: number) => void;
+}
+
+export function EquipmentRow({ item, onBorrow, onReturn, onRemove }: RowProps) {
+  const isFree = item.status === "available";
+
+  return (
+    <li className={isFree ? "row free" : "row busy"}>
+      <span>
+        {item.name} · {isFree ? "ว่าง" : `${item.borrowedBy}ยืม`}
+      </span>
+      <div>
+        {isFree ? (
+          <button type="button" onClick={() => onBorrow(item.id)}>
+            ยืม
+          </button>
+        ) : (
+          <button type="button" onClick={() => onReturn(item.id)}>
+            คืน
+          </button>
+        )}
+        <button type="button" onClick={() => onRemove(item.id)}>
+          ลบ
+        </button>
+      </div>
+    </li>
+  );
 }
